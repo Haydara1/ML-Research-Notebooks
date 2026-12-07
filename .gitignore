@@ -7,3 +7,6 @@
 /httpRequests/
 
 .idea/
+
+# Ignore imported data:
+Basics/titanic
