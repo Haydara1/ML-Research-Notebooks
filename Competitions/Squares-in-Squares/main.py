@@ -1,20 +1,16 @@
+from data.generator import generate_dataset
 
-from algorithms.grid import generate_grid
-from evaluation.score import calculate_score
-from evaluation.validation import validate_packing
-from visualization.plot import plot_packing
-
-n = 10
-
-squares = generate_grid(n)
-
-valid = validate_packing(squares)
-score = calculate_score(squares)
-
-print("Valid:", valid)
-print("Score:", score)
-
-plot_packing(
-    squares,
-    title=f"Grid Packing - n={n}, Score={score:.4f}"
+dataset = generate_dataset(
+    n_samples=1000,
+    n_squares=10,
+    temperature=1.0,
+    trajectory_length=100
 )
+
+X, y = dataset.to_numpy()
+
+print("Dataset size:", len(dataset))
+print("Features shape:", X.shape)
+print("Labels shape:", y.shape)
+print("Positive labels:", y.sum())
+print("Positive percentage:", y.mean() * 100)
